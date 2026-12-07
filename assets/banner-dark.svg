@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a0d13"/>
+      <stop offset="55%" stop-color="#0d131f"/>
+      <stop offset="100%" stop-color="#0a0d13"/>
+    </linearGradient>
+    <radialGradient id="glow-cyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(930 50) rotate(135) scale(460 280)">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 270) rotate(25) scale(420 220)">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e2e8f0" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base container -->
+  <rect width="1200" height="320" rx="16" fill="url(#bg-grad)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#glow-cyan)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#glow-emerald)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="15.25" stroke="#e2e8f0" stroke-opacity="0.12" stroke-width="1.5"/>
+
+  <!-- Brand Mark (scaled 2x from 32x32 favicon.svg at x=56, y=46) -->
+  <g transform="translate(56, 44) scale(2)">
+    <rect width="32" height="32" rx="7" fill="#0b0e14"/>
+    <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="6.25" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <path d="M8 12.5L13 16L8 19.5" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15.5 19.5H24" stroke="#e6edf3" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="22.5" cy="12.5" r="2" fill="#34d399"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="138" y="88" fill="#edf2f7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" letter-spacing="-1">swii.sh</text>
+
+  <!-- Live status badge next to wordmark -->
+  <rect x="304" y="61" width="176" height="28" rx="14" fill="#34d399" fill-opacity="0.10" stroke="#34d399" stroke-opacity="0.35" stroke-width="1"/>
+  <circle cx="320" cy="75" r="4" fill="#34d399"/>
+  <text x="332" y="79" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">zero-trust ingress</text>
+
+  <!-- Headline & Subheadline -->
+  <text x="56" y="158" fill="#edf2f7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.5">Public HTTPS apps. Zero ingress infra.</text>
+  <text x="56" y="192" fill="#9aa7b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5">One SDK call for public HTTPS, automatic ACME TLS, and Auth Pole or OIDC login</text>
+  <text x="56" y="214" fill="#9aa7b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5">— no load balancers, no open inbound ports, no sidecars, no auth boilerplate.</text>
+
+  <!-- Capability Pills -->
+  <g transform="translate(56, 246)">
+    <rect x="0" y="0" width="132" height="30" rx="8" fill="#151b28" stroke="#38bdf8" stroke-opacity="0.30" stroke-width="1"/>
+    <text x="66" y="19" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">Outbound QUIC</text>
+
+    <rect x="142" y="0" width="152" height="30" rx="8" fill="#151b28" stroke="#e2e8f0" stroke-opacity="0.14" stroke-width="1"/>
+    <text x="218" y="19" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500">Automatic ACME TLS</text>
+
+    <rect x="304" y="0" width="154" height="30" rx="8" fill="#151b28" stroke="#e2e8f0" stroke-opacity="0.14" stroke-width="1"/>
+    <text x="381" y="19" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500">Auth Pole &amp; OIDC</text>
+
+    <rect x="468" y="0" width="130" height="30" rx="8" fill="#151b28" stroke="#34d399" stroke-opacity="0.30" stroke-width="1"/>
+    <text x="533" y="19" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">Go · TS · Py · Rs</text>
+  </g>
+
+  <!-- Right-side architecture flow card -->
+  <g transform="translate(724, 34)">
+    <rect width="424" height="252" rx="12" fill="#111621" fill-opacity="0.92" stroke="#e2e8f0" stroke-opacity="0.14" stroke-width="1"/>
+    <!-- Card header dots -->
+    <circle cx="20" cy="20" r="4.5" fill="#475569"/>
+    <circle cx="35" cy="20" r="4.5" fill="#475569"/>
+    <circle cx="50" cy="20" r="4.5" fill="#475569"/>
+    <text x="404" y="24" text-anchor="end" fill="#6c7a8d" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">request pipeline</text>
+    <line x1="0" y1="38" x2="424" y2="38" stroke="#e2e8f0" stroke-opacity="0.09" stroke-width="1"/>
+
+    <!-- Step 1 -->
+    <rect x="18" y="54" width="388" height="38" rx="8" fill="#0c1018" stroke="#e2e8f0" stroke-opacity="0.10" stroke-width="1"/>
+    <rect x="28" y="64" width="66" height="18" rx="4" fill="#38bdf8" fill-opacity="0.14"/>
+    <text x="61" y="77" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">HTTPS</text>
+    <text x="106" y="77" fill="#edf2f7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">https://my-app.swii.sh  /  custom SNI</text>
+
+    <!-- Connector -->
+    <line x1="212" y1="92" x2="212" y2="104" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1.5"/>
+
+    <!-- Step 2 -->
+    <rect x="18" y="104" width="388" height="38" rx="8" fill="#0c1018" stroke="#e2e8f0" stroke-opacity="0.10" stroke-width="1"/>
+    <rect x="28" y="114" width="66" height="18" rx="4" fill="#38bdf8" fill-opacity="0.14"/>
+    <text x="61" y="127" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">EDGE</text>
+    <text x="106" y="127" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">ACME TLS + Auth Pole / OIDC PKCE</text>
+
+    <!-- Connector -->
+    <line x1="212" y1="142" x2="212" y2="154" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1.5"/>
+
+    <!-- Step 3 -->
+    <rect x="18" y="154" width="388" height="38" rx="8" fill="#0c1018" stroke="#e2e8f0" stroke-opacity="0.10" stroke-width="1"/>
+    <rect x="28" y="164" width="66" height="18" rx="4" fill="#38bdf8" fill-opacity="0.14"/>
+    <text x="61" y="177" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">QUIC</text>
+    <text x="106" y="177" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">Outbound dial · swt1. AEAD / mTLS</text>
+
+    <!-- Connector -->
+    <line x1="212" y1="192" x2="212" y2="204" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5"/>
+
+    <!-- Step 4 -->
+    <rect x="18" y="204" width="388" height="38" rx="8" fill="#0c1018" stroke="#34d399" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="28" y="214" width="66" height="18" rx="4" fill="#34d399" fill-opacity="0.15"/>
+    <text x="61" y="227" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">SDK</text>
+    <text x="106" y="227" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">Verified StreamAuthorizationProof</text>
+  </g>
+</svg>
