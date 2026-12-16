@@ -11,7 +11,9 @@
 <p align="center">
   <a href="https://swii.sh"><img src="https://img.shields.io/badge/website-swii.sh-38bdf8?style=flat-square&labelColor=0b0e14" alt="swii.sh"></a>
   <a href="https://swii.sh/docs/"><img src="https://img.shields.io/badge/docs-swii.sh%2Fdocs-34d399?style=flat-square&labelColor=0b0e14" alt="Documentation"></a>
-  <a href="https://github.com/swii-sh/swii.sh-examples"><img src="https://img.shields.io/badge/examples-Go%20%7C%20TS%20%7C%20Py%20%7C%20Rust-cbd5e1?style=flat-square&labelColor=0b0e14" alt="Examples"></a>
+  <a href="https://swii.sh/sdk/"><img src="https://img.shields.io/badge/SDKs-Go%20%7C%20TS%20%7C%20Py%20%7C%20Rust-cbd5e1?style=flat-square&labelColor=0b0e14" alt="SDKs"></a>
+  <a href="https://swii.sh/compare/"><img src="https://img.shields.io/badge/compare-Tailscale%20%7C%20ngrok%20%7C%20CF-818cf8?style=flat-square&labelColor=0b0e14" alt="Compare"></a>
+  <a href="https://github.com/swii-sh/swii.sh-examples"><img src="https://img.shields.io/badge/examples-runnable%20starters-cbd5e1?style=flat-square&labelColor=0b0e14" alt="Examples"></a>
   <a href="https://github.com/authpole/authpole"><img src="https://img.shields.io/badge/identity-Auth%20Pole%20%26%20OIDC-818cf8?style=flat-square&labelColor=0b0e14" alt="Auth Pole & OIDC"></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/SDK%20license-MIT-34d399?style=flat-square&labelColor=0b0e14" alt="MIT License"></a>
 </p>
