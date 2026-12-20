@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/swii-sh/.github/main/assets/banner-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/swii-sh/.github/main/assets/banner-light.svg">
-      <img alt="swii.sh — Public HTTPS apps. Zero ingress infra." src="https://raw.githubusercontent.com/swii-sh/.github/main/assets/banner-dark.svg" width="100%">
+      <img alt="swii.sh — Zero-trust SSO for every app and operation." src="https://raw.githubusercontent.com/swii-sh/.github/main/assets/banner-dark.svg" width="100%">
     </picture>
   </a>
 </p>
@@ -12,7 +12,7 @@
   <a href="https://swii.sh"><img src="https://img.shields.io/badge/website-swii.sh-38bdf8?style=flat-square&labelColor=0b0e14" alt="swii.sh"></a>
   <a href="https://swii.sh/docs/"><img src="https://img.shields.io/badge/docs-swii.sh%2Fdocs-34d399?style=flat-square&labelColor=0b0e14" alt="Documentation"></a>
   <a href="https://swii.sh/sdk/"><img src="https://img.shields.io/badge/SDKs-Go%20%7C%20TS%20%7C%20Py%20%7C%20Rust-cbd5e1?style=flat-square&labelColor=0b0e14" alt="SDKs"></a>
-  <a href="https://swii.sh/compare/"><img src="https://img.shields.io/badge/compare-Tailscale%20%7C%20ngrok%20%7C%20CF-818cf8?style=flat-square&labelColor=0b0e14" alt="Compare"></a>
+  <a href="https://swii.sh/compare/"><img src="https://img.shields.io/badge/compare-Teleport%20%7C%20CF%20%7C%20Tailscale-818cf8?style=flat-square&labelColor=0b0e14" alt="Compare"></a>
   <a href="https://github.com/swii-sh/swii.sh-examples"><img src="https://img.shields.io/badge/examples-runnable%20starters-cbd5e1?style=flat-square&labelColor=0b0e14" alt="Examples"></a>
   <a href="https://github.com/authpole/authpole"><img src="https://img.shields.io/badge/identity-Auth%20Pole%20%26%20OIDC-818cf8?style=flat-square&labelColor=0b0e14" alt="Auth Pole & OIDC"></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/SDK%20license-MIT-34d399?style=flat-square&labelColor=0b0e14" alt="MIT License"></a>
@@ -20,20 +20,18 @@
 
 ---
 
-**Zero-trust ingress as a library.** Embed a `swii.sh` SDK directly in your application so it dials **out** to the gateway over QUIC and receives public HTTPS traffic with automatic ACME TLS and verified [Auth Pole](https://github.com/authpole/authpole) or external OIDC login — **no load balancers, no open inbound ports, no sidecars, and no auth middleware.**
+**Zero-trust SSO for every app and operation.** Extend Okta, Entra ID, Google Workspace — or built-in [Auth Pole](https://github.com/authpole/authpole) — to HTTP/HTTPS apps, TLS endpoints, SSH hosts, TCP services, and upcoming Kubernetes & database resources through one outbound-only gateway. **No VPNs, no bastions, no open inbound ports, no sidecars, and no central user database.**
 
-## Why swii.sh?
+## One Gateway for Apps & Operations
 
-Integrating an in-process `swii.sh` SDK replaces six layers of cloud networking, TLS plumbing, and OAuth boilerplate between the internet and your code:
-
-| Traditional Stack | With `swii.sh` |
-|---|---|
-| **ALB / NLB / NGINX / K8s Ingress** | Requests land directly in your process over outbound QUIC |
-| **Public IPs, Security Groups & NAT** | Apps stay inside private VPCs or behind NAT with zero open ports |
-| **Tunnel daemons & Envoy sidecars** | Ingress lives inside one library import — nothing extra to supervise |
-| **cert-manager & ACME cron scripts** | Instant `*.swii.sh` HTTPS or automatic custom-domain ACME TLS |
-| **Passport / OAuth2-Proxy / Redis** | Edge OIDC / Auth Pole login + stateless `swt1.` AEAD capability tokens |
-| **Untrusted `X-Forwarded-*` headers** | Forged headers stripped; every SDK verifies `StreamAuthorizationProof` |
+| Surface | Status | What `swii.sh` Replaces |
+|---|---|---|
+| **HTTP / HTTPS Apps** | **Live** | ALB / NLB / NGINX, OAuth2-Proxy, Redis sessions, spoofable `X-Forwarded-*` headers |
+| **SSH Hosts & Web SSH** | **Live** | VPNs, bastion hosts, static SSH keys (auto short-lived SSH CA certs) |
+| **TLS Passthrough & Custom Domains** | **Live** | `cert-manager` & ACME crons (5 TLS modes: `managed_acme`, `custom_acme`, `byoc`, `ssm`, `passthrough`) |
+| **TCP Services & HTTP Proxy** | **Live** | Jump boxes, port forwarding, open firewall ports |
+| **Kubernetes API** | **In dev** | Static kubeconfigs & per-cluster auth sprawl |
+| **Postgres & Databases** | **In dev** | Shared DB passwords & separate PAM tools |
 
 ---
 
@@ -41,29 +39,33 @@ Integrating an in-process `swii.sh` SDK replaces six layers of cloud networking,
 
 | Repository | Package / Language | Description |
 |---|---|---|
+| [`swiish`](https://github.com/swii-sh/swiish) | Go single binary | Core ZTNA overlay gateway, relay nodes, SSH CA & Terraform stack |
+| [`swiish-cli`](https://github.com/swii-sh/swiish-cli) | CLI binaries | `swiish login`, `share`, `access` (HTTP, TLS, SSH, TCP, proxy) |
 | [`swii.sh-sdk-typescript`](https://github.com/swii-sh/swii.sh-sdk-typescript) | `@swiish/sdk` · TypeScript / Node.js | In-process `net.Server` & Express middleware with verified identity |
 | [`swii.sh-sdk-python`](https://github.com/swii-sh/swii.sh-sdk-python) | `swiish-sdk` · Python / ASGI | Native ASGI 3.0 (`FastAPI`, `Starlette`, `Litestar`) & asyncio streams |
 | [`swii.sh-sdk-go`](https://github.com/swii-sh/swii.sh-sdk-go) | `github.com/swii-sh/swii.sh-sdk-go` · Go | Drop-in `http.Handler` / `net.Listener` with `RequestIdentity(r)` |
 | [`swii.sh-sdk-rust`](https://github.com/swii-sh/swii.sh-sdk-rust) | `swiish-sdk` · Rust | Tokio / Quinn `SwiishListener` & `SwiishStream` with claim verification |
-| [`swii.sh-examples`](https://github.com/swii-sh/swii.sh-examples) | Go · Node · Python · Rust · CLI | Ready-to-run app-builder starters across every supported stack |
+| [`swii.sh-examples`](https://github.com/swii-sh/swii.sh-examples) | Go · Node · Python · Rust · CLI | Ready-to-run starters across every supported stack |
 | [`swii.sh-proto`](https://github.com/swii-sh/swii.sh-proto) | Protobuf · Go wire types | Shared `edge.proto` & `connect.proto` wire and proof definitions |
 
 ---
 
 ## Quick Start
 
-### 30-second CLI preview
+### 30-second CLI workflow (apps + operations)
 
 ```bash
-export SWIISH_GATEWAY=swii.sh:5858
-export SWIISH_NETWORK_ID=my-network
-export SWIISH_AUTH_TOKEN=swt1....
+curl -fsSL https://swii.sh/install.sh | sh
+swiish login --org acme
 
-# Public HTTPS on https://my-app.swii.sh
-swiish share :3000 --name my-app
+# Wrap SSH hosts, HTTP apps, TLS endpoints, and TCP services behind SSO
+swiish share ssh prod-box --authpole
+swiish share http :3000 admin --org acme --domain acme.com --authpole
+swiish share tls :8443 vault --org acme --domain acme.com
 
-# Or your own custom domain with automatic ACME TLS (CNAME -> swii.sh)
-swiish share :3000 --name my-app --tls --sni app.example.com
+# Discover and access org resources with browser SSO + auto SSH CA certs
+swiish access list
+swiish access prod-box
 ```
 
 ### Embed directly in your app
@@ -80,8 +82,8 @@ app.use(identityMiddleware());
 app.get('/', (req, res) => res.send(`Hello ${req.user?.email ?? 'world'}!`));
 
 await startServer(app, {
-  name: 'my-app', // → https://my-app.swii.sh
-  // tls: { enabled: true, sni: 'app.example.com' },
+  name: 'my-app', // → https://my-app.acme.swii.sh
+  // domain: 'acme.com', tls: { enabled: true },
   oidc: { issuer: 'https://authpole.swii.sh/organizations/acme', clientId: 'my-app' },
 });
 ```
@@ -105,7 +107,7 @@ async def root(req: Request):
 server = await serve_asgi(
     app,
     name="my-app",
-    # tls_enabled=True, tls_sni="app.example.com",
+    # domain="acme.com", tls_enabled=True,
     oidc={"issuer": "https://authpole.swii.sh/organizations/acme", "client_id": "my-app"},
 )
 ```
@@ -126,7 +128,7 @@ handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 
 log.Fatal(swiish.ListenAndServeHTTP(ctx, swiish.Config{
 	Name:     "my-app",
-	// PortalTLS: &swiish.PortalTLSConfig{Enabled: true, SNI: "app.example.com"},
+	// Domain: "acme.com", PortalTLS: &swiish.PortalTLSConfig{Enabled: true},
 	AuthPole: &swiish.AuthPoleConfig{Organization: "acme"},
 }, handler))
 ```
@@ -141,7 +143,7 @@ use swiish_sdk::{Config, SwiishListener};
 
 let config = Config::builder()
     .name("my-app")
-    // .tls_enabled(true).tls_sni("app.example.com")
+    // .domain("acme.com").tls_enabled(true)
     .build();
 
 let listener = SwiishListener::bind(config).await?;
@@ -161,21 +163,22 @@ loop {
 
 ```mermaid
 flowchart LR
-    C["Browser / API Client<br/>HTTPS"] -->|"TLS + SNI"| G["swii.sh Gateway<br/>ACME TLS + Auth Pole / OIDC"]
-    G -->|"Strips forged headers<br/>Signs StreamAuthorizationProof"| Q["Outbound QUIC Tunnel<br/>swt1. AEAD / mTLS"]
-    Q -->|"Zero open inbound ports"| S["In-Process App SDK<br/>Verifies proof & serves handler"]
+    C["Browser / Engineer / API<br/>HTTP · TLS · SSH · TCP"] -->|"Single IdP"| G["swii.sh Gateway<br/>Auth Pole / OIDC · SSH CA · ACME"]
+    G -->|"Strips forged headers<br/>Signs StreamAuthorizationProof"| Q["Outbound QUIC Tunnel<br/>swt1. / swk1. / OIDC / mTLS"]
+    Q -->|"Zero open inbound ports"| S["App SDK or Host<br/>Verifies proof / cert & serves"]
 ```
 
-1. **Edge HTTPS:** Clients connect to `https://my-app.swii.sh` or your own `CNAME` domain with automatic ACME certificate issuance (`tls-alpn-01` / `http-01`).
-2. **Built-in Identity:** [Auth Pole](https://github.com/authpole/authpole) auto-provisions per-portal OIDC apps with federated SSO, or connect Okta, Auth0, Entra ID, Keycloak, Google, or Cognito directly via PKCE + JWKS.
-3. **Outbound QUIC & Stateless Auth:** Your app dials out using an AEAD-sealed `swt1.` capability token or mTLS — no gateway session database required.
-4. **Cryptographic Verification:** The SDK validates the signed `StreamAuthorizationProof` in-process and exposes verified user identity (`email`, `user`, `roles`, `groups`) directly in your request handler.
+1. **Zero Central User DB:** Org state is compressed and AEAD-encrypted (`AES-256-GCM`) in `_swiish.<org>.swii.sh` DNS TXT records with isolated per-org runtimes and certs.
+2. **Single Identity Boundary:** [Auth Pole](https://github.com/authpole/authpole) auto-provisions per-portal OIDC apps, or connect Okta, Entra ID, Auth0, Keycloak, Google, or Cognito directly via PKCE + JWKS.
+3. **Humans & Workloads:** Combine stateless `swt1.` capability tokens, revocable `swk1.` app keys, OIDC workload identity exchange, mTLS, and short-lived SSH CA certificates.
+4. **Cryptographic Verification:** In-process SDKs validate the signed `StreamAuthorizationProof` and expose verified claims (`email`, `user`, `roles`, `groups`) directly in your request handler.
 
 ---
 
 <p align="center">
-  <strong>Start free with 5 portals (Auth Pole &amp; OIDC included)</strong> ·
+  <strong>Free: 1 user &amp; 5 portals · Team: $5/user/mo + $1/extra public portal · Self-host MIT</strong><br>
   <a href="https://swii.sh">swii.sh</a> ·
   <a href="https://swii.sh/docs/">Documentation</a> ·
+  <a href="https://swii.sh/compare/">Compare</a> ·
   <a href="https://github.com/swii-sh/swii.sh-examples">Examples</a>
 </p>
